@@ -9,6 +9,8 @@
 - Gently awakens with a non-intrusive floating card when you are actively at your Mac and a free calendar gap opens up.
 - Tracks Timeful-style flexible recurring **Habits** and adapts over time to when you actually get things done.
 
+> **iPhone & iPad companion app:** See [iOS/README.md](iOS/README.md) for the native **iOS 17+ / iPadOS 17+** app designed to coexist conflict-free with macOS over your shared iCloud `Timeous` calendar.
+>
 > **For developers and future AI agents:** See [AGENTS.md](AGENTS.md) for codebase invariants and build rules, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for deep technical internals, and [docs/INSTALL_AND_RELEASE.md](docs/INSTALL_AND_RELEASE.md) for packaging, troubleshooting, and Mac App Store submission.
 
 ---

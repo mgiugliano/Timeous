@@ -189,4 +189,76 @@ final class AdaptiveLearnerAndAITests: XCTestCase {
         }
         XCTAssertEqual(hex, "#0080FF")
     }
+
+    @MainActor
+    func testCrossDeviceHydrationImportsForeignTimeousSlotsWithoutDuplication() {
+        let now = Date()
+        let macSlotID = UUID()
+        let macURL = DeepLinkTarget.makeURL(reminderExternalID: "rem-mac-1", slotID: macSlotID)!.absoluteString
+
+        let remoteMacEvent = CalendarEventSnapshot(
+            id: "icloud-ev-1",
+            externalID: "icloud-ext-1",
+            calendarID: "cal-timeous",
+            calendarTitle: "Timeous",
+            calendarColorHex: "#257DC7",
+            title: "Write Paper (2/3)",
+            startDate: now.addingTimeInterval(3600),
+            endDate: now.addingTimeInterval(7200),
+            isAllDay: false,
+            urlString: macURL,
+            notes: "Part 2 of 3 • Managed by Timeous",
+            isTimeousManaged: true
+        )
+
+        let reminder = ReminderSnapshot(
+            id: "r1", externalID: "rem-mac-1", listID: "l1", listTitle: "Research",
+            listColorHex: "#257DC7", title: "Write Paper", notes: nil, dueDate: nil,
+            applePriority: 1, isCompleted: false, completionDate: nil
+        )
+
+        // First sync on iOS (empty local slots) -> should hydrate the Mac-scheduled block!
+        let report1 = EventKitService.reconcile(
+            slots: [],
+            liveEvents: [remoteMacEvent],
+            liveReminders: [reminder],
+            autoDeleteFutureOnCompletion: true,
+            now: now,
+            eventExistsInStore: { _ in true },
+            deleteEventInStore: { _ in }
+        )
+
+        XCTAssertEqual(report1.hydratedRemoteSlots.count, 1)
+        let h = report1.hydratedRemoteSlots[0]
+        XCTAssertEqual(h.slotID, macSlotID)
+        XCTAssertEqual(h.reminderExternalID, "rem-mac-1")
+        XCTAssertEqual(h.title, "Write Paper")
+        XCTAssertEqual(h.chunkIndex, 2)
+        XCTAssertEqual(h.totalChunks, 3)
+
+        // Second sync once hydrated into local SwiftData -> must NOT duplicate!
+        let localSlot = ScheduledSlot(
+            id: h.slotID,
+            calendarEventExternalID: h.calendarEventExternalID,
+            calendarEventIdentifier: h.calendarEventIdentifier,
+            reminderExternalID: h.reminderExternalID,
+            title: h.title,
+            chunkIndex: h.chunkIndex,
+            totalChunks: h.totalChunks,
+            startDate: h.startDate,
+            endDate: h.endDate,
+            status: .scheduled,
+            listTitle: "Research"
+        )
+        let report2 = EventKitService.reconcile(
+            slots: [localSlot],
+            liveEvents: [remoteMacEvent],
+            liveReminders: [reminder],
+            autoDeleteFutureOnCompletion: true,
+            now: now,
+            eventExistsInStore: { _ in true },
+            deleteEventInStore: { _ in }
+        )
+        XCTAssertTrue(report2.hydratedRemoteSlots.isEmpty)
+    }
 }

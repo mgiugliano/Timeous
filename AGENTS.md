@@ -83,6 +83,8 @@ Before implementing any feature or refactor, verify you do **not** violate any o
 | `Timeous/Views/MenuBar/MenuBarView.swift` | Menu bar popover (Focus Timer controls, live free gap, up-next blocks) |
 | `Timeous/Views/Onboarding/OnboardingView.swift` | 4-step first-run wizard |
 | `Timeous/Views/Settings/SettingsView.swift` | 6-tab Settings window (General, Calendars & Lists, Routines, Nudges, AI Provider, Learning) |
+| `docs/ARCHITECTURE.md` | Deep technical internals for macOS + shared core |
+| `iOS/` | Native iOS 17+ / iPadOS 17+ companion app (`TimeousiOS.xcodeproj`) sharing `Timeous/Models/` and `Timeous/Services/`; see [iOS/AGENTS.md](iOS/AGENTS.md) |
 | `TimeousTests/` | `SchedulingEngineTests.swift` and `AdaptiveLearnerAndAITests.swift` |
 
 ---

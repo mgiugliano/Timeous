@@ -239,6 +239,26 @@ public final class AppState: ObservableObject {
                 note: "Completed in Apple Reminders"
             )
         }
+        for remote in report.hydratedRemoteSlots {
+            let meta = remote.reminderExternalID.flatMap { taskMetadataByExternalID[$0] }
+            let hydrated = ScheduledSlot(
+                id: remote.slotID,
+                calendarEventExternalID: remote.calendarEventExternalID,
+                calendarEventIdentifier: remote.calendarEventIdentifier,
+                reminderExternalID: remote.reminderExternalID,
+                habitID: remote.habitID,
+                title: remote.title,
+                chunkIndex: remote.chunkIndex,
+                totalChunks: remote.totalChunks,
+                startDate: remote.startDate,
+                endDate: remote.endDate,
+                status: remote.endDate <= Date() ? .completed : .scheduled,
+                listTitle: meta?.lastKnownListTitle ?? (remote.habitID != nil ? "Habits" : ""),
+                energy: meta?.energy ?? (remote.habitID != nil ? .errand : .medium)
+            )
+            modelContext.insert(hydrated)
+            scheduledSlots.append(hydrated)
+        }
         if report.autoCleanedFutureEventCount > 0 {
             if eventKit.hasCalendarAccess, let win = fetchedEventWindow {
                 events = eventKit.fetchEvents(
@@ -303,6 +323,9 @@ public final class AppState: ObservableObject {
             }
             if !report.deletedSlotIDs.isEmpty {
                 parts.append("\(report.deletedSlotIDs.count) unscheduled")
+            }
+            if !report.hydratedRemoteSlots.isEmpty {
+                parts.append("\(report.hydratedRemoteSlots.count) synced from other device(s)")
             }
             if report.autoCleanedFutureEventCount > 0 {
                 parts.append("\(report.autoCleanedFutureEventCount) future block(s) cleaned")

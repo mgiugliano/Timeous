@@ -287,6 +287,7 @@ public final class RoutineProfile {
     public var aiAutoAnalyzeEnabled: Bool
     public var defaultPlanningHorizonDays: Int
     public var appThemeRawValue: String = AppTheme.system.rawValue
+    public var iosLocalNotificationsEnabled: Bool = false
 
     public init(profileKey: String = "default") {
         self.profileKey = profileKey
@@ -315,6 +316,7 @@ public final class RoutineProfile {
         self.aiAutoAnalyzeEnabled = true
         self.defaultPlanningHorizonDays = 5
         self.appThemeRawValue = AppTheme.system.rawValue
+        self.iosLocalNotificationsEnabled = false
     }
 
     public var appTheme: AppTheme {

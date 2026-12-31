@@ -1,6 +1,6 @@
 # Timeous — Architecture & Inner Workings
 
-This document explains the architectural decisions, data models, algorithms, and macOS integration mechanisms inside **Timeous**.
+This document explains the architectural decisions, data models, algorithms, and macOS integration mechanisms inside **Timeous**. For the companion **iPhone & iPad** architecture and cross-device iCloud Calendar hydration protocol, see [iOS/docs/ARCHITECTURE.md](../iOS/docs/ARCHITECTURE.md).
 
 ---
 

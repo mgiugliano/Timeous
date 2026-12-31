@@ -1,0 +1,62 @@
+name: TimeousiOS
+options:
+  bundleIdPrefix: com.timeous
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_LANGUAGE: en
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  TimeousiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: TimeousiOS
+        excludes:
+          - "Resources/Info.plist"
+      - path: ../Timeous/Models
+        group: SharedCore/Models
+      - path: ../Timeous/Services/KeychainService.swift
+        group: SharedCore/Services
+      - path: ../Timeous/Services/EventKitService.swift
+        group: SharedCore/Services
+      - path: ../Timeous/Services/AITaskAnalyzer.swift
+        group: SharedCore/Services
+      - path: ../Timeous/Services/AdaptiveLearner.swift
+        group: SharedCore/Services
+      - path: ../Timeous/Services/SchedulingEngine.swift
+        group: SharedCore/Services
+      - path: ../Timeous/Services/FocusSessionManager.swift
+        group: SharedCore/Services
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timeous.ios
+        PRODUCT_NAME: Timeous
+        INFOPLIST_FILE: TimeousiOS/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+
+schemes:
+  TimeousiOS:
+    build:
+      targets:
+        TimeousiOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release

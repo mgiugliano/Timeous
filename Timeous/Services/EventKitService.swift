@@ -1,4 +1,4 @@
-import AppKit
+import CoreGraphics
 @preconcurrency import EventKit
 import Foundation
 
@@ -94,11 +94,25 @@ public struct DeepLinkTarget: Equatable, Sendable {
     }
 }
 
+public struct HydratedRemoteSlot: Sendable, Equatable {
+    public let slotID: UUID
+    public let calendarEventIdentifier: String
+    public let calendarEventExternalID: String
+    public let reminderExternalID: String?
+    public let habitID: UUID?
+    public let title: String
+    public let chunkIndex: Int
+    public let totalChunks: Int
+    public let startDate: Date
+    public let endDate: Date
+}
+
 public struct ReconciliationReport: Sendable {
     public var movedSlotIDs: [UUID] = []
     public var deletedSlotIDs: [UUID] = []
     public var completedReminderExternalIDs: [String] = []
     public var autoCleanedFutureEventCount: Int = 0
+    public var hydratedRemoteSlots: [HydratedRemoteSlot] = []
 }
 
 @MainActor
@@ -220,10 +234,18 @@ public final class EventKitService: ObservableObject {
             return existing.calendarIdentifier
         }
 
-        if let byName = store.calendars(for: .event).first(where: {
+        // Prefer existing writable Timeous calendar in iCloud/CalDAV first so Mac, iPhone, and iPad share one calendar.
+        let matchingByName = store.calendars(for: .event).filter {
             $0.title.caseInsensitiveCompare(name) == .orderedSame && $0.allowsContentModifications
-        }) {
-            return byName.calendarIdentifier
+        }
+        if let icloudMatch = matchingByName.first(where: { $0.source.sourceType == .calDAV && $0.source.title.localizedCaseInsensitiveContains("icloud") }) {
+            return icloudMatch.calendarIdentifier
+        }
+        if let caldavMatch = matchingByName.first(where: { $0.source.sourceType == .calDAV }) {
+            return caldavMatch.calendarIdentifier
+        }
+        if let anyMatch = matchingByName.first {
+            return anyMatch.calendarIdentifier
         }
 
         guard let source = preferredWritableEventSource() else {
@@ -233,7 +255,7 @@ public final class EventKitService: ObservableObject {
         let newCal = EKCalendar(for: .event, eventStore: store)
         newCal.title = name
         newCal.source = source
-        newCal.cgColor = NSColor(red: 0.145, green: 0.490, blue: 0.780, alpha: 1.0).cgColor
+        newCal.cgColor = CGColor(srgbRed: 0.145, green: 0.490, blue: 0.780, alpha: 1.0)
 
         try store.saveCalendar(newCal, commit: true)
         return newCal.calendarIdentifier
@@ -581,7 +603,81 @@ public final class EventKitService: ObservableObject {
             }
         }
 
+        // 3. Cross-device hydration: adopt Timeous events created on another device (Mac <-> iPhone/iPad)
+        // so neither device ever double-schedules a reminder already placed in iCloud Calendar.
+        var knownSlotIDs = Set(slots.map(\.id))
+        var knownEventIDs = Set(slots.compactMap(\.calendarEventIdentifier))
+        var knownEventExtIDs = Set(slots.compactMap(\.calendarEventExternalID))
+
+        for live in liveEvents where live.isTimeousManaged && !live.isAllDay {
+            if knownEventIDs.contains(live.id) || knownEventExtIDs.contains(live.externalID) {
+                continue
+            }
+            guard let urlStr = live.urlString,
+                  let url = URL(string: urlStr),
+                  let target = DeepLinkTarget.parse(url: url) else {
+                continue
+            }
+            let slotID = target.slotID ?? UUID()
+            if knownSlotIDs.contains(slotID) {
+                continue
+            }
+
+            let parsedTitle = parseFormattedTitle(live.title)
+            let reminderExtID: String?
+            let habitID: UUID?
+            switch target.kind {
+            case .task(let rid):
+                // Skip hydrating future events belonging to an already-completed reminder
+                if completedExternalIDs.contains(rid) && live.startDate > now {
+                    continue
+                }
+                reminderExtID = rid
+                habitID = nil
+            case .habit(let hid):
+                reminderExtID = nil
+                habitID = hid
+            }
+
+            let resolvedTitle = reminderExtID.flatMap { reminderByExt[$0]?.title } ?? parsedTitle.cleanTitle
+            report.hydratedRemoteSlots.append(HydratedRemoteSlot(
+                slotID: slotID,
+                calendarEventIdentifier: live.id,
+                calendarEventExternalID: live.externalID,
+                reminderExternalID: reminderExtID,
+                habitID: habitID,
+                title: resolvedTitle,
+                chunkIndex: parsedTitle.chunkIndex,
+                totalChunks: parsedTitle.totalChunks,
+                startDate: live.startDate,
+                endDate: live.endDate
+            ))
+            knownSlotIDs.insert(slotID)
+            knownEventIDs.insert(live.id)
+            knownEventExtIDs.insert(live.externalID)
+        }
+
         return report
+    }
+
+    /// Extracts clean title and optional "(chunk/total)" suffix from a Timeous event title.
+    public nonisolated static func parseFormattedTitle(_ raw: String) -> (cleanTitle: String, chunkIndex: Int, totalChunks: Int) {
+        var title = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if title.hasPrefix("♥ ") {
+            title = String(title.dropFirst(2))
+        }
+        let pattern = #"^(.*?)\s*\((\d+)/(\d+)\)$"#
+        if let regex = try? NSRegularExpression(pattern: pattern),
+           let match = regex.firstMatch(in: title, range: NSRange(title.startIndex..., in: title)),
+           let tRange = Range(match.range(at: 1), in: title),
+           let cRange = Range(match.range(at: 2), in: title),
+           let totRange = Range(match.range(at: 3), in: title),
+           let chunk = Int(title[cRange]),
+           let total = Int(title[totRange]),
+           chunk >= 1, total >= chunk {
+            return (String(title[tRange]).trimmingCharacters(in: .whitespaces), chunk, total)
+        }
+        return (title, 1, 1)
     }
 
     // MARK: - Thread-Safe Color Helper
