@@ -1,0 +1,596 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06619CDDDCE9447E0C01888D /* AdaptiveLearner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 311E6C290FCEAA0C21D36A13 /* AdaptiveLearner.swift */; };
+		14CB6E00BB744C9A3B826EDC /* SchedulingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B87CC43C05616ED25D0384B /* SchedulingEngine.swift */; };
+		18C513A38F2CE65661566DD2 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AAE0CEDF5390B73E18CF940 /* MenuBarView.swift */; };
+		2044F26D45944DF02316E79D /* TimeousApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCD0E427630955384427B555 /* TimeousApp.swift */; };
+		220113CEE2000584395F8963 /* TaskInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7B82F428204AEEE2F5DC4C /* TaskInspectorView.swift */; };
+		3734604346987244AEC67F91 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CF8945891F97956FF98B2F65 /* Assets.xcassets */; };
+		39221391688059945B168397 /* AdaptiveLearnerAndAITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38035B5324C535F5D524B365 /* AdaptiveLearnerAndAITests.swift */; };
+		468A4D0F4E98A4D5F01621C6 /* DomainTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50CAC0B5D2934E79843D0909 /* DomainTypes.swift */; };
+		4C3E5A85019A934B618A204B /* NudgePanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91D8AF09503A692F6165118D /* NudgePanelController.swift */; };
+		611F351C1ACC12B263A9E623 /* CalendarTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7486FCEC627B7E1924434FDA /* CalendarTimelineView.swift */; };
+		6E2419E20C3FAD717DDF7C7E /* PlannerWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D0C3D74DF6B34D0B7F610E /* PlannerWindowView.swift */; };
+		7317CC5813F57C3B62E0D8F3 /* PresenceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774CCD2B0D1896BA84DCB617 /* PresenceMonitor.swift */; };
+		7DFEA1C26AFB2ADC953E090B /* SchedulingEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2E43E60C20002795AA67DF6 /* SchedulingEngineTests.swift */; };
+		85871BFF115071587E91E0C2 /* AITaskAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B9773A78E595B5DD4DBB34A /* AITaskAnalyzer.swift */; };
+		9CCB5A40C014D356ADA6B6E5 /* FocusSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F29C7ED0428AA61A2C21D9 /* FocusSessionManager.swift */; };
+		A4EAA9E57EE736E6A6E35991 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8156E7D20EF6941A47E101 /* SwiftDataModels.swift */; };
+		AB1C7659C1D80FD4E1456785 /* HabitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C1AE22BDB0A8C3120E96D2E /* HabitsView.swift */; };
+		ADDA0AA222698367B2CCA9B4 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B513837CF297B167A8A1A6EC /* KeychainService.swift */; };
+		AE047ECF95D02F39488F7DFB /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE5BD9C3B4412B03EA630194 /* AppState.swift */; };
+		DEF3750F20CC7420EF138620 /* EventKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C144E6F2CF2324B8603FB7AB /* EventKitService.swift */; };
+		E6FD2A94C9D4F5DF5ABCC112 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE8847B07EEF32DA7F1BC76B /* SettingsView.swift */; };
+		F36CB808ADD44C97D9A44DD6 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD5ED692265CE023A1D71E15 /* OnboardingView.swift */; };
+		FB6E93B3D9126BE9CC11298C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C4FFEA1EC895E809F024B66C /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		95D3839EC72F8CA3AAE33FED /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D8778E2ACE168D05AB50C61E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BF0DC296B70B556149D9F71B;
+			remoteInfo = Timeous;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1B9773A78E595B5DD4DBB34A /* AITaskAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AITaskAnalyzer.swift; sourceTree = "<group>"; };
+		1F8156E7D20EF6941A47E101 /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataModels.swift; sourceTree = "<group>"; };
+		2C1AE22BDB0A8C3120E96D2E /* HabitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsView.swift; sourceTree = "<group>"; };
+		311E6C290FCEAA0C21D36A13 /* AdaptiveLearner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveLearner.swift; sourceTree = "<group>"; };
+		38035B5324C535F5D524B365 /* AdaptiveLearnerAndAITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveLearnerAndAITests.swift; sourceTree = "<group>"; };
+		3D7B82F428204AEEE2F5DC4C /* TaskInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskInspectorView.swift; sourceTree = "<group>"; };
+		4B87CC43C05616ED25D0384B /* SchedulingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingEngine.swift; sourceTree = "<group>"; };
+		50CAC0B5D2934E79843D0909 /* DomainTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainTypes.swift; sourceTree = "<group>"; };
+		6A28E27D0E585248C788AB52 /* TimeousTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TimeousTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7486FCEC627B7E1924434FDA /* CalendarTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTimelineView.swift; sourceTree = "<group>"; };
+		74D0C3D74DF6B34D0B7F610E /* PlannerWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerWindowView.swift; sourceTree = "<group>"; };
+		774CCD2B0D1896BA84DCB617 /* PresenceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresenceMonitor.swift; sourceTree = "<group>"; };
+		7AAE0CEDF5390B73E18CF940 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		82CBC51C768D70DC51F58317 /* Timeous.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Timeous.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		91D8AF09503A692F6165118D /* NudgePanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgePanelController.swift; sourceTree = "<group>"; };
+		96F29C7ED0428AA61A2C21D9 /* FocusSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSessionManager.swift; sourceTree = "<group>"; };
+		B513837CF297B167A8A1A6EC /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		BE5BD9C3B4412B03EA630194 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		BE8847B07EEF32DA7F1BC76B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C144E6F2CF2324B8603FB7AB /* EventKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitService.swift; sourceTree = "<group>"; };
+		C4FFEA1EC895E809F024B66C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CD5ED692265CE023A1D71E15 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		CF8945891F97956FF98B2F65 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F2E43E60C20002795AA67DF6 /* SchedulingEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingEngineTests.swift; sourceTree = "<group>"; };
+		FCD0E427630955384427B555 /* TimeousApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeousApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1E9FA7767D9101F52B4FF3B7 /* TimeousTests */ = {
+			isa = PBXGroup;
+			children = (
+				38035B5324C535F5D524B365 /* AdaptiveLearnerAndAITests.swift */,
+				F2E43E60C20002795AA67DF6 /* SchedulingEngineTests.swift */,
+			);
+			path = TimeousTests;
+			sourceTree = "<group>";
+		};
+		2BE76983C5150C1E24BB1BA9 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				311E6C290FCEAA0C21D36A13 /* AdaptiveLearner.swift */,
+				1B9773A78E595B5DD4DBB34A /* AITaskAnalyzer.swift */,
+				C144E6F2CF2324B8603FB7AB /* EventKitService.swift */,
+				96F29C7ED0428AA61A2C21D9 /* FocusSessionManager.swift */,
+				B513837CF297B167A8A1A6EC /* KeychainService.swift */,
+				774CCD2B0D1896BA84DCB617 /* PresenceMonitor.swift */,
+				4B87CC43C05616ED25D0384B /* SchedulingEngine.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		2F18041D819CE7744FE1855E /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BE8847B07EEF32DA7F1BC76B /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		302314B3B060CEF03EECF72C /* Timeous */ = {
+			isa = PBXGroup;
+			children = (
+				B61756A1726A5A8F00F7661B /* App */,
+				97D665EF262496D80E16EEEB /* Models */,
+				D6DC57DF7717CD7D5ED7C01C /* Resources */,
+				2BE76983C5150C1E24BB1BA9 /* Services */,
+				8664940198B96A22825D03A3 /* Views */,
+			);
+			path = Timeous;
+			sourceTree = "<group>";
+		};
+		4CBF09E775645F40FEA8DD73 /* Habits */ = {
+			isa = PBXGroup;
+			children = (
+				2C1AE22BDB0A8C3120E96D2E /* HabitsView.swift */,
+			);
+			path = Habits;
+			sourceTree = "<group>";
+		};
+		4FC837B8D95784AB26FA1913 = {
+			isa = PBXGroup;
+			children = (
+				302314B3B060CEF03EECF72C /* Timeous */,
+				1E9FA7767D9101F52B4FF3B7 /* TimeousTests */,
+				942793BEECC9B458CD8B30C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		65E6D6388D3CBD891796A8BF /* Planner */ = {
+			isa = PBXGroup;
+			children = (
+				7486FCEC627B7E1924434FDA /* CalendarTimelineView.swift */,
+				74D0C3D74DF6B34D0B7F610E /* PlannerWindowView.swift */,
+				3D7B82F428204AEEE2F5DC4C /* TaskInspectorView.swift */,
+			);
+			path = Planner;
+			sourceTree = "<group>";
+		};
+		8664940198B96A22825D03A3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4CBF09E775645F40FEA8DD73 /* Habits */,
+				C0666690C02C2D53D24830A5 /* MenuBar */,
+				8D9958BC7F6E420675489F2D /* Nudge */,
+				8D0D2FDB92CC0AAAC23263D2 /* Onboarding */,
+				65E6D6388D3CBD891796A8BF /* Planner */,
+				2F18041D819CE7744FE1855E /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8D0D2FDB92CC0AAAC23263D2 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				CD5ED692265CE023A1D71E15 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		8D9958BC7F6E420675489F2D /* Nudge */ = {
+			isa = PBXGroup;
+			children = (
+				91D8AF09503A692F6165118D /* NudgePanelController.swift */,
+			);
+			path = Nudge;
+			sourceTree = "<group>";
+		};
+		942793BEECC9B458CD8B30C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				82CBC51C768D70DC51F58317 /* Timeous.app */,
+				6A28E27D0E585248C788AB52 /* TimeousTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		97D665EF262496D80E16EEEB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				50CAC0B5D2934E79843D0909 /* DomainTypes.swift */,
+				1F8156E7D20EF6941A47E101 /* SwiftDataModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B61756A1726A5A8F00F7661B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BE5BD9C3B4412B03EA630194 /* AppState.swift */,
+				FCD0E427630955384427B555 /* TimeousApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C0666690C02C2D53D24830A5 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				7AAE0CEDF5390B73E18CF940 /* MenuBarView.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		D6DC57DF7717CD7D5ED7C01C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CF8945891F97956FF98B2F65 /* Assets.xcassets */,
+				C4FFEA1EC895E809F024B66C /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		672B63548DD0C23FD2D834A1 /* TimeousTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 62B7614140C984447F425991 /* Build configuration list for PBXNativeTarget "TimeousTests" */;
+			buildPhases = (
+				43EF022D84E0E7AF066CA6F3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				127D10B064336AAAF6B4913C /* PBXTargetDependency */,
+			);
+			name = TimeousTests;
+			packageProductDependencies = (
+			);
+			productName = TimeousTests;
+			productReference = 6A28E27D0E585248C788AB52 /* TimeousTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BF0DC296B70B556149D9F71B /* Timeous */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD46A9D2D01DFB850AC5C167 /* Build configuration list for PBXNativeTarget "Timeous" */;
+			buildPhases = (
+				9F6064A27BC0057411D72CF1 /* Sources */,
+				14EB6994A59F9D745F687F9D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Timeous;
+			packageProductDependencies = (
+			);
+			productName = Timeous;
+			productReference = 82CBC51C768D70DC51F58317 /* Timeous.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D8778E2ACE168D05AB50C61E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					672B63548DD0C23FD2D834A1 = {
+						ProvisioningStyle = Automatic;
+					};
+					BF0DC296B70B556149D9F71B = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C4033125DB3515D718094A25 /* Build configuration list for PBXProject "Timeous" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4FC837B8D95784AB26FA1913;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 942793BEECC9B458CD8B30C0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BF0DC296B70B556149D9F71B /* Timeous */,
+				672B63548DD0C23FD2D834A1 /* TimeousTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		14EB6994A59F9D745F687F9D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3734604346987244AEC67F91 /* Assets.xcassets in Resources */,
+				FB6E93B3D9126BE9CC11298C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		43EF022D84E0E7AF066CA6F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39221391688059945B168397 /* AdaptiveLearnerAndAITests.swift in Sources */,
+				7DFEA1C26AFB2ADC953E090B /* SchedulingEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F6064A27BC0057411D72CF1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85871BFF115071587E91E0C2 /* AITaskAnalyzer.swift in Sources */,
+				06619CDDDCE9447E0C01888D /* AdaptiveLearner.swift in Sources */,
+				AE047ECF95D02F39488F7DFB /* AppState.swift in Sources */,
+				611F351C1ACC12B263A9E623 /* CalendarTimelineView.swift in Sources */,
+				468A4D0F4E98A4D5F01621C6 /* DomainTypes.swift in Sources */,
+				DEF3750F20CC7420EF138620 /* EventKitService.swift in Sources */,
+				9CCB5A40C014D356ADA6B6E5 /* FocusSessionManager.swift in Sources */,
+				AB1C7659C1D80FD4E1456785 /* HabitsView.swift in Sources */,
+				ADDA0AA222698367B2CCA9B4 /* KeychainService.swift in Sources */,
+				18C513A38F2CE65661566DD2 /* MenuBarView.swift in Sources */,
+				4C3E5A85019A934B618A204B /* NudgePanelController.swift in Sources */,
+				F36CB808ADD44C97D9A44DD6 /* OnboardingView.swift in Sources */,
+				6E2419E20C3FAD717DDF7C7E /* PlannerWindowView.swift in Sources */,
+				7317CC5813F57C3B62E0D8F3 /* PresenceMonitor.swift in Sources */,
+				14CB6E00BB744C9A3B826EDC /* SchedulingEngine.swift in Sources */,
+				E6FD2A94C9D4F5DF5ABCC112 /* SettingsView.swift in Sources */,
+				A4EAA9E57EE736E6A6E35991 /* SwiftDataModels.swift in Sources */,
+				220113CEE2000584395F8963 /* TaskInspectorView.swift in Sources */,
+				2044F26D45944DF02316E79D /* TimeousApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		127D10B064336AAAF6B4913C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BF0DC296B70B556149D9F71B /* Timeous */;
+			targetProxy = 95D3839EC72F8CA3AAE33FED /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		43EBD4C54DAAC2D120A26CB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeous.tests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Timeous.app/Contents/MacOS/Timeous";
+			};
+			name = Debug;
+		};
+		48FAC994814D359C4957B265 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		7AFC244E3DD1C113AD2D564C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Timeous/Resources/Timeous.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Timeous/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeous.app;
+				PRODUCT_NAME = Timeous;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		A223DAA95627D5E82B2E48F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C78E7D765D9FDEE3A5B67F85 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Timeous/Resources/Timeous.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Timeous/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeous.app;
+				PRODUCT_NAME = Timeous;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		FE70D8B8DF229A090FF87D4B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.timeous.tests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Timeous.app/Contents/MacOS/Timeous";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		62B7614140C984447F425991 /* Build configuration list for PBXNativeTarget "TimeousTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				43EBD4C54DAAC2D120A26CB8 /* Debug */,
+				FE70D8B8DF229A090FF87D4B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C4033125DB3515D718094A25 /* Build configuration list for PBXProject "Timeous" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A223DAA95627D5E82B2E48F0 /* Debug */,
+				48FAC994814D359C4957B265 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FD46A9D2D01DFB850AC5C167 /* Build configuration list for PBXNativeTarget "Timeous" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7AFC244E3DD1C113AD2D564C /* Debug */,
+				C78E7D765D9FDEE3A5B67F85 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D8778E2ACE168D05AB50C61E /* Project object */;
+}

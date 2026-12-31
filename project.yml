@@ -1,0 +1,72 @@
+name: Timeous
+options:
+  bundleIdPrefix: com.timeous
+  deploymentTarget:
+    macOS: "15.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: YES
+    DEVELOPMENT_LANGUAGE: en
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Timeous:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Timeous
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/Timeous.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timeous.app
+        PRODUCT_NAME: Timeous
+        INFOPLIST_FILE: Timeous/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Timeous/Resources/Timeous.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_PREVIEWS: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+
+  TimeousTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: TimeousTests
+    dependencies:
+      - target: Timeous
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timeous.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Timeous.app/Contents/MacOS/Timeous"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        SWIFT_STRICT_CONCURRENCY: complete
+
+schemes:
+  Timeous:
+    build:
+      targets:
+        Timeous: all
+        TimeousTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - TimeousTests
+    archive:
+      config: Release
