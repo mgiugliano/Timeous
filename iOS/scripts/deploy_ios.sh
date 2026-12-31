@@ -114,8 +114,8 @@ with open(sys.argv[1]) as f:
 devices = data.get("result", {}).get("devices", [])
 found = False
 for d in devices:
-    platform = d.get("hardwareProperties", {}).get("platform", "")
-    if platform != "iOS":
+    hw = d.get("hardwareProperties", {})
+    if hw.get("platform") != "iOS" or hw.get("reality") != "physical":
         continue
     found = True
     name = d.get("deviceProperties", {}).get("name", "Unknown")
@@ -147,6 +147,7 @@ query = sys.argv[2].strip().lower()
 devices = [
     d for d in data.get("result", {}).get("devices", [])
     if d.get("hardwareProperties", {}).get("platform") == "iOS"
+    and d.get("hardwareProperties", {}).get("reality") == "physical"
 ]
 
 def fmt(d):
