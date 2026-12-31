@@ -14,6 +14,18 @@ This guide covers building and installing **Timeous for iPhone & iPad (`iOS/`)**
 
 ## 2. Installing on Your Own iPhone or iPad
 
+### Fast CLI Sideload (No Xcode GUI)
+
+```bash
+cd Timeous
+./iOS/scripts/deploy_ios.sh --list   # verify device & signing team
+./iOS/scripts/deploy_ios.sh          # build, sign, install & launch
+```
+
+If `com.timeous.ios` is unavailable for your Apple ID, pass `--bundle-id com.yourname.timeous.ios` (or save `PRODUCT_BUNDLE_IDENTIFIER=com.yourname.timeous.ios` in `iOS/.env.local`, which is `.gitignore`d).
+
+### Via Xcode GUI
+
 1. Open the iOS Xcode project:
    ```bash
    cd Timeous/iOS

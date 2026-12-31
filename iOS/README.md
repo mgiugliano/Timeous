@@ -27,7 +27,32 @@ The native **iOS 17+ / iPadOS 17+** companion to **Timeous for macOS**. Built in
 
 ## Installation
 
-### Run on Your iPhone or iPad via Xcode
+### Option A: One-Command CLI Sideload (No Xcode GUI Required)
+
+Connect your iPhone or iPad via USB (or over Wi-Fi once paired), unlock it, and run:
+
+```bash
+cd Timeous
+./iOS/scripts/deploy_ios.sh
+```
+
+The script automatically detects your connected iPhone/iPad and Apple Development Team from your Keychain, builds and signs `Timeous.app` (using `-allowProvisioningUpdates`), installs it with `xcrun devicectl`, and launches it directly on your device.
+
+Useful flags:
+```bash
+# List connected devices and detected signing team
+./iOS/scripts/deploy_ios.sh --list
+
+# Pick a specific device or custom bundle ID (if com.timeous.ios is taken)
+./iOS/scripts/deploy_ios.sh --device "iPhone 14" --bundle-id com.yourname.timeous.ios
+
+# Persist your personal defaults locally without committing them (gitignored):
+# Create iOS/.env.local with:
+#   DEVELOPMENT_TEAM=YOURTEAMID
+#   PRODUCT_BUNDLE_IDENTIFIER=com.yourname.timeous.ios
+```
+
+### Option B: Run on Your iPhone or iPad via Xcode
 
 1. Clone the repository and open the iOS Xcode project:
    ```bash
